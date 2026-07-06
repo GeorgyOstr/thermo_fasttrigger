@@ -1,0 +1,39 @@
+# ---- thermal camera (trigger source, Optris PI 640) ----------------
+thermal:
+  serial: 0            # 0 = auto-detect first Optris device
+  emissivity: 0.95
+  transmissivity: 1.0
+
+# ---- high-speed camera (recorder, XIMEA MC050MG) --------------------
+ximea:
+  serial: ""           # "" = auto-detect first XIMEA device
+  framerate: 10000     # fps; clamped to the maximum for the ROI on start
+  exposure_us: 200     # must be < 1e6/framerate — long exposure caps the fps
+  gain_db: 0.0
+  binning_vertical: 2      # combine N rows (1 = off)
+  decimation_horizontal: 2 # keep every Nth column (1 = off)
+  roi:                 # in downsampled pixels (sensor 2464x2056 -> 1232x1028)
+    width: 640
+    height: 320
+    center: true       # center the ROI on the sensor (ignores offsets)
+    offset_x: 0
+    offset_y: 0
+
+# ---- trigger --------------------------------------------------------
+trigger:
+  mode: absolute       # absolute | delta
+  threshold_c: 100.0   # absolute: fire when any pixel > threshold_c
+  delta_c: 100.0       # delta: fire when any pixel > rolling baseline + delta_c
+  min_pixels: 1        # how many pixels must exceed to count as a trigger
+  cooldown_s: 5        # ignore triggers this long after an event
+
+# ---- recording ------------------------------------------------------
+recording:
+  pre_seconds: 1.0     # video kept from before the trigger
+  post_seconds: 1.0    # video recorded after the trigger
+  output_dir: ./recordings
+  playback_fps: 30     # playback speed of the written clip (slow motion)
+
+# ---- web interface --------------------------------------------------
+web:
+  port: 8080
